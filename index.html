@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>こんだて日和｜食材から献立を考える</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="こんだて日和 ホーム">
+        <span class="brand-mark" aria-hidden="true">菜</span>
+        <span>こんだて日和</span>
+      </a>
+      <span class="header-note">家にあるもので、今日のごはん</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">YOUR INGREDIENTS, YOUR DINNER</p>
+          <h1 id="page-title">食材から、<br class="mobile-break">今日の献立を。</h1>
+          <p class="intro-description">使いたい食材を教えてください。<br>いつもの食材で、主食から汁物まで3つの献立を考えます。</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true">
+          <span>おいしく</span><span>使いきる</span><span class="stamp-leaf">✳</span>
+        </div>
+      </section>
+
+      <section class="planner-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LET'S PLAN</p>
+            <h2 id="form-title">献立の条件</h2>
+          </div>
+          <span class="required-label"><span aria-hidden="true">*</span> 必須</span>
+        </div>
+
+        <form id="planner-form">
+          <fieldset class="form-section ingredient-section">
+            <legend><span class="step-number">01</span>使いたい食材 <span class="required-mark">*</span></legend>
+            <p class="field-hint">家にある量を入力してください。入力した量を超えない献立を考えます。</p>
+            <div id="ingredient-list" class="ingredient-list"></div>
+            <button class="add-ingredient" id="add-ingredient" type="button"><span aria-hidden="true">＋</span> 食材を追加</button>
+          </fieldset>
+
+          <div class="form-grid">
+            <div class="form-section">
+              <label class="section-label" for="servings"><span class="step-number">02</span>人数</label>
+              <div class="select-wrap">
+                <select id="servings" name="servings">
+                  <option value="1">1人</option><option value="2" selected>2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人</option><option value="7">7人</option><option value="8">8人</option><option value="9">9人</option><option value="10">10人</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label" for="meal-time"><span class="step-number">03</span>食事の時間</label>
+              <div class="select-wrap">
+                <select id="meal-time" name="mealTime">
+                  <option value="夕食" selected>夕食（基本）</option><option value="朝食">朝食</option><option value="昼食">昼食</option><option value="指定なし">指定なし</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label" for="staple"><span class="step-number">04</span>主食の希望 <span class="optional-label">任意</span></label>
+              <div class="select-wrap">
+                <select id="staple" name="staple">
+                  <option value="">AIにおまかせ</option><option value="ご飯">ご飯</option><option value="パン">パン</option><option value="麺">麺</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label" for="cuisine"><span class="step-number">05</span>料理の系統 <span class="optional-label">任意</span></label>
+              <div class="select-wrap">
+                <select id="cuisine" name="cuisine">
+                  <option value="">指定なし</option><option value="和食">和食</option><option value="中華寄り">中華寄り</option><option value="洋食">洋食</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </div>
+
+            <div class="form-section time-section">
+              <p class="section-label"><span class="step-number">06</span>調理時間 <span class="optional-label">任意</span></p>
+              <div class="time-options" role="radiogroup" aria-label="献立全体の調理時間上限">
+                <label class="time-option"><input type="radio" name="timeLimit" value="30"><span>30分</span></label>
+                <label class="time-option"><input type="radio" name="timeLimit" value="45"><span>45分</span></label>
+                <label class="time-option"><input type="radio" name="timeLimit" value="60"><span>60分</span></label>
+              </div>
+              <p class="field-hint small-hint">未選択なら時間を指定せず提案します。</p>
+            </div>
+          </div>
+
+          <div class="form-section exclusion-section">
+            <label class="section-label" for="excluded"><span class="step-number">07</span>使いたくない食材 <span class="optional-label">任意</span></label>
+            <textarea id="excluded" name="excluded" rows="2" maxlength="300" placeholder="例：きのこ、パクチー（複数ある場合は読点で区切ってください）"></textarea>
+            <p class="field-hint small-hint">入力した食材は、料理名にも材料にも含めません。</p>
+          </div>
+
+          <div class="pantry-note"><span class="pantry-icon" aria-hidden="true">✳</span><p><strong>基本調味料</strong>の塩・砂糖・しょうゆ・みそ・油は、家にあるものとして扱います。</p></div>
+
+          <div class="form-actions">
+            <p class="privacy-note">入力内容は献立の作成にのみ使います。</p>
+            <button class="submit-button" id="submit-button" type="submit"><span>献立を考える</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-section" class="results-section" aria-live="polite" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <div><p class="eyebrow">THREE IDEAS FOR YOU</p><h2 id="results-title">今日の献立案</h2></div>
+          <p class="results-caption">気になる案を選んで、材料と作り方を確認できます。</p>
+        </div>
+        <div id="results" class="results-grid"></div>
+      </section>
+
+      <footer class="site-footer"><span>こんだて日和</span><span>食卓に、ちょうどいいアイデアを。</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
