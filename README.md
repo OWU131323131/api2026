@@ -15,6 +15,12 @@ npm start
 
 ブラウザで `http://localhost:8080` を開きます。ポートは `PORT` 環境変数で変更できます。
 
+## Renderへのデプロイ
+
+リポジトリにはRender Blueprint設定（`render.yaml`）を含めています。GitHubリポジトリをRenderでBlueprintとして作成し、`OPENAI_API_KEY` にOpenAI APIキーを登録してください。起動コマンドは `npm start` です。
+
+既存のWeb Serviceを使う場合は、Render Dashboardの **Settings → Build & Deploy → Start Command** を `npm start` に変更して再デプロイしてください。`node server.js` を使う構成にも対応する互換入口を用意しています。
+
 APIキーはサーバー側で読み込み、ブラウザには渡しません。`.env` を使わない場合は、起動環境の `OPENAI_API_KEY` と、必要に応じて `OPENAI_MODEL`、`PORT` を設定してください。既定モデルは `gpt-6-luna`、ポートは `8080` です。
 
 ## 実装メモ

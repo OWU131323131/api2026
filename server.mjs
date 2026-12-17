@@ -324,6 +324,6 @@ const server = createServer(async (request, response) => {
   response.writeHead(405, { allow: "GET, POST" }).end();
 });
 
-server.listen(port, () => {
+server.listen(port, "0.0.0.0", () => {
   console.log(`献立プランナーを http://localhost:${port} で起動しました`);
 });
