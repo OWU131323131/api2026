@@ -50,6 +50,9 @@ function renderPlan(plan, index) {
   const card = document.createElement("article");
   card.className = "plan-card";
   const dishes = ["主食", "主菜", "副菜", "汁物"].map((course) => plan.dishes.find((dish) => dish.course === course));
+  const hasChicken = dishes.some((dish) => /鶏|とり肉|チキン|chicken/i.test(
+    [dish.name, ...dish.ingredients.map((item) => item.name)].join(" ")
+  ));
   card.innerHTML = `
     <div class="plan-card-top">
       <p class="plan-kicker">IDEA 0${index + 1}</p>
@@ -59,19 +62,25 @@ function renderPlan(plan, index) {
     <div class="plan-dishes">${dishes.map((dish) => `
       <div class="plan-dish-row"><span class="dish-course">${escapeHtml(dish.course)}</span><span class="dish-name">${escapeHtml(dish.name)}</span></div>`).join("")}</div>
     <div class="plan-summary">
-      <span class="plan-time" aria-label="調理時間の目安">◷ ${escapeHtml(plan.totalMinutes)}分</span>
+      <span class="plan-time" aria-label="献立全体の調理時間の目安">全体の目安　◷ ${escapeHtml(plan.totalMinutes)}分</span>
       <p class="plan-reason">${escapeHtml(plan.reason)}</p>
     </div>
-    <div class="plan-card-actions"><button type="button" class="select-plan">この案の材料・作り方を見る</button></div>
-    <div class="plan-details" hidden>
+    <div class="plan-card-actions"><button type="button" class="select-plan" aria-expanded="false" aria-controls="plan-details-${index}">材料と作り方を見る</button></div>
+    <div class="plan-details" id="plan-details-${index}" hidden>
       ${dishes.map((dish) => `
         <section class="detail-dish">
           <h4><span>${escapeHtml(dish.course)}</span>${escapeHtml(dish.name)}</h4>
           <p class="detail-subtitle">材料</p>
           <ul class="detail-ingredients">${dish.ingredients.map((item) => `<li>${escapeHtml(item.name)} ${formatAmount(item.amount)}${escapeHtml(item.unit)}</li>`).join("")}</ul>
-          <p class="detail-subtitle">作り方</p>
-          <ol class="detail-steps">${dish.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+          <p class="detail-subtitle">作り方（時間・火加減つき）</p>
+          <ol class="detail-steps">${dish.steps.map((step) => `
+            <li>
+              <p class="step-instruction">${escapeHtml(step.instruction)}</p>
+              <p class="step-meta"><span>目安 ${escapeHtml(step.time)}</span><span>火加減 ${escapeHtml(step.heat)}</span></p>
+              <p class="step-cue"><strong>見た目の目安</strong>${escapeHtml(step.visualCue)}</p>
+            </li>`).join("")}</ol>
         </section>`).join("")}
+      ${hasChicken ? `<aside class="safety-note"><strong>鶏肉の火の通りを確認</strong><p>いちばん厚い部分を切り、中心まで白く不透明で、赤みやピンク色が残っていないか確認します。肉汁が透明なのも目安です。表面の焼き色だけで判断せず、迷う場合は中心温度計も使ってください。</p></aside>` : ""}
       <section class="shopping-area">
         <button type="button" class="shopping-trigger">不足食材から買い物リストを作る</button>
         <div class="shopping-content" hidden>
@@ -89,9 +98,21 @@ function renderPlan(plan, index) {
   const shoppingContent = card.querySelector(".shopping-content");
   button.addEventListener("click", () => {
     const opening = detail.hidden;
+    if (opening) {
+      results.prepend(card);
+      results.querySelectorAll(".plan-card.selected").forEach((otherCard) => {
+        if (otherCard === card) return;
+        otherCard.classList.remove("selected");
+        otherCard.querySelector(".plan-details").hidden = true;
+        const otherButton = otherCard.querySelector(".select-plan");
+        otherButton.setAttribute("aria-expanded", "false");
+        otherButton.textContent = "材料と作り方を見る";
+      });
+    }
     detail.hidden = !opening;
     card.classList.toggle("selected", opening);
-    button.textContent = opening ? "詳細を閉じる" : "この案の材料・作り方を見る";
+    button.setAttribute("aria-expanded", String(opening));
+    button.textContent = opening ? "詳細を閉じる" : "材料と作り方を見る";
   });
   shoppingButton.addEventListener("click", () => {
     shoppingContent.hidden = false;
