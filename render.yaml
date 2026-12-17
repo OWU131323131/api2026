@@ -3,7 +3,7 @@ services:
     name: kondate-biyori
     runtime: node
     buildCommand: npm ci
-    startCommand: npm start
+    startCommand: node server.js
     healthCheckPath: /
     envVars:
       - key: OPENAI_API_KEY
